@@ -1,0 +1,120 @@
+<div class="container-fluid p-4 bg-dark text-white" style="width: 1020px;">
+    <!-- Header -->
+    <h3 class="mb-4">Leave Management</h3>
+
+    <!-- Leave Management Summary -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <a class="nav-link text-white" routerLink="/admin/manage-employee">
+            <div class="card text-center text-white">
+                <div class="card-body">
+                    <h5>Totol Employees</h5>
+                    <div class="progress-circle circle1">
+                        <span>{{totalEmployee}}</span>
+                    </div>
+                    <a class="text-white" style=" font-weight: 500; text-decoration: none" href=""><p>EMPLOYEES</p></a>
+                </div>
+            </div>
+            </a>
+        </div>
+        <div class="col-md-3">
+            <a class="nav-link text-white" routerLink="/admin/pending-leaves">
+            <div class="card  text-center text-white">
+                <div class="card-body">
+                    <h5>Pending Leaves</h5>
+                    <div class="progress-circle circle2">
+                        <span>{{this.pendingLeaves}}</span>
+                    </div>
+                    <a class="text-white" style=" font-weight: 500; text-decoration: none" href=""><p>PENDING</p></a>
+                </div>
+            </div>
+            </a>
+        </div>
+        <div class="col-md-3">
+            <a class="nav-link text-white" routerLink="/admin/aproved-leaves">
+            <div class="card  text-center text-white">
+                <div class="card-body">
+                    <h5>Approved Leaves</h5>
+                    <div class="progress-circle circle3">
+                        <span>{{this.approvedLeaves}}</span>
+                    </div>
+                    <a class="text-white" style=" font-weight: 500; text-decoration: none" href=""><p>APPROVED</p></a>
+                </div>
+            </div>
+            </a>
+        </div>
+        <div class="col-md-3">
+            <a class="nav-link text-white" routerLink="/admin/rejected-leaves">
+            <div class="card  text-center text-white">
+                <div class="card-body">
+                    <h5>Rejected Leaves</h5>
+                    <div class="progress-circle circle4">
+                        <span>{{this.rejectedLeaves}}</span>
+                    </div>
+                    <a class="text-white" style=" font-weight: 500; text-decoration: none" href=""><p>REJECTED</p></a>
+                </div>
+            </div>
+            </a>
+        </div>
+        
+        
+    </div>
+    <h4 class="mb-3">Calendar</h4>
+    <table class="table table-dark table-bordered" style="text-align: center;">
+        <thead>
+            <tr>
+                <th>Team Member</th>
+                <th>Sun</th>
+                <th>Mon</th>
+                <th>Tue</th>
+                <th>Wed</th>
+                <th>Thu</th>
+                <th>Fri</th>
+                <th>Sat</th>
+            </tr> 
+        </thead>
+        <tbody>
+            <tr>
+                <td>Benny Chagur</td>
+                <td class="bg-success">Available</td>
+                <td class="bg-warning">Sick Leave</td>
+                <td class="bg-info">Annual Leave</td>
+                <td class="bg-danger">Public Holiday</td>
+                <td class="bg-primary">Emergency Leave</td>
+                <td class="bg-secondary">Work From Home</td>
+                <td class="bg-success">Available</td>
+            </tr>
+        </tbody>
+    </table>
+ Leave Record
+<!-- 
+    <h4 class="mt-4 mb-3">Leave Record</h4>
+    <table class="table table-dark table-striped">
+        <thead>
+            <tr>
+                <th>Leave Type</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Notes</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Annual Leave</td>
+                <td><span class="badge bg-warning">Pending</span></td>
+                <td>15th to 18th Aug 2022</td>
+                <td>Heading back to home country</td>
+                <td><button class="btn btn-sm btn-primary">View</button></td>
+            </tr>
+            <tr>
+                <td>Sick Leave</td>
+                <td><span class="badge bg-success">Approved</span></td>
+                <td>2nd Mar 2022</td>
+                <td>Doctor Appointment</td>
+                <td><button class="btn btn-sm btn-primary">View</button></td>
+            </tr>
+        </tbody>
+    </table>  -->
+</div>
+ 

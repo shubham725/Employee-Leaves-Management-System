@@ -1,0 +1,35 @@
+<div class="container-fluid p-4 bg-dark text-white d-flex justify-content-center" style="width: 1000px;">
+    <div style="max-width: 100%; overflow-x: auto;">
+        <table class="table table-dark table-bordered text-center align-middle" style="width: 950px;">
+            <thead>
+                <tr>
+                    <th style="width: 18%;">Employee Name</th>
+                    <th style="width: 5%;">Dept</th> <!-- Adjusted Width -->
+                    <th style="width: 10%;">Leave ID</th>
+                    <th style="width: 10%;">Reason</th>
+                    <th style="width: 15%;">Start Date</th>
+                    <th style="width: 15%;">End Date</th>
+                    <th style="width: 10%;">Status</th>
+                </tr> 
+            </thead>
+            <tbody>
+                <ng-container *ngFor="let emp of employees">
+                    <ng-container *ngFor="let leave of emp.leaves; let i = index">
+                        <!-- Only show rows where the leave status is 'PENDING' -->
+                        <tr *ngIf="leave.status === 'APPROVED'">
+                            <!-- Only display Employee Name and Department for the first leave entry -->
+                            <td *ngIf="i === 0" [attr.rowspan]="emp.leaves.length">{{ emp.employeeName }}</td>
+                            <td *ngIf="i === 0" [attr.rowspan]="emp.leaves.length" style="white-space: nowrap;">{{ emp.employeeDepartment }}</td>
+
+                            <td>{{ leave.leaveId }}</td>
+                            <td>{{ leave.reasonOfAbsence }}</td>
+                            <td>{{ leave.startDate }}</td>
+                            <td>{{ leave.endDate }}</td>
+                            <td class="badge mt-4 fw-bold bg-success">{{ leave.status }}</td>
+                        </tr>
+                    </ng-container>
+                </ng-container>
+            </tbody>
+        </table>
+    </div>
+</div>

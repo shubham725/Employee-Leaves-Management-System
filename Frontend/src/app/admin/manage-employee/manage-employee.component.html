@@ -1,0 +1,52 @@
+<div class="container bg-dark  mt-4" style="margin-left: 30px; padding: 30px;">
+    <div class="">
+      <div class="card-header mb-2">
+        <h4 class="mb-0 text-white " style="text-align: center;">Manage Employees</h4>
+      </div>
+      <div class="card-body bg-dark" >
+        <input type="text" [(ngModel)]="searchText" class="form-control mb-3" placeholder="Search Employee" />
+        
+        <table class="table table-dark table-bordered" >
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Department</th>
+              <th>Actions</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let employee of filteredEmployees();  let i = index">
+              <td>{{ employee.employeeId }}</td>
+              <td>{{ employee.employeeName }}</td>
+              <td>{{ employee.employeeEmailId }}</td>
+              <td>{{ employee.employeeDepartment }}</td>
+              <td>
+                <button class="btn btn-danger btn-sm" (click)="onDeleteEmployee(employee.employeeId)">
+                  <i class="fas fa-trash"></i> Delete
+                </button>
+                
+              </td>
+              <td>
+                <button class="btn btn-success btn-sm">
+                  <i class="fas fa-eye"></i>
+                  <a [routerLink]="['/admin/employee-details/', employee.employeeId]" 
+                     class="text-white" 
+                     style="text-decoration: none; margin-left: 3px;">
+                    Show
+                  </a>
+                </button>
+              </td>
+              
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+    </div>
+  </div>
+  
+  <!-- Modal for adding/editing employee -->
+ 

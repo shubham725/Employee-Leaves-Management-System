@@ -1,0 +1,23 @@
+.card {
+    border-radius: 10px;
+    background-color: #343a40 !important;
+  }
+  
+  .table-dark {
+    background-color: #23272b !important;
+  }
+  
+  .thead-light th {
+    background-color: #495057 !important;
+    color: #f8f9fa !important;
+  }
+  
+  .badge {
+    font-size: 0.9rem;
+    padding: 5px 10px;
+  }
+  
+  hr {
+    border-color: #6c757d;
+  }
+  

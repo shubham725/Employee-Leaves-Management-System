@@ -1,0 +1,51 @@
+<!-- Filter Section -->
+
+
+
+
+<h1 class="text-white mt-2 text-center">Manage Leaves</h1> <!-- Leave Table -->
+<table class="table table-bordered text-white table-dark " style="margin-top: 50px;  width: 1000px;"
+  *ngIf="filteredLeaves.length > 0">
+  <thead class="table-dark">
+    <tr>
+      <th>Leave ID</th>
+      <th>Name</th>
+      <th>Reason</th>
+      <th>Start Date</th>
+      <th>End Date</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let leave of filteredLeaves">
+      <td>{{ leave.leaveId }}</td>
+      <td>{{leave.employeeName}}</td>
+      <td>{{ leave.reasonOfAbsence }}</td>
+      <td>{{ leave.startDate | date:'shortDate' }}</td>
+      <td>{{ leave.endDate | date:'shortDate' }}</td>
+      <td>
+        <!-- {{ leave.status }}  Debug: Show what is being returned -->
+        <span [class]="getStatusBadgeClass(leave.status)" style="height: 35px; width: 100px; font-size: 16px; align-items: center;">
+          {{ leave.status ? leave.status.toUpperCase() : 'PENDING' }}
+        </span>
+      </td>
+      
+      <td>
+        <button *ngIf="leave.status?.toLowerCase() === 'pending'" class="btn btn-success btn-sm me-2"
+          (click)="approveLeave(leave.leaveId)">
+          Approve
+        </button>
+        <button *ngIf="leave.status?.toLowerCase() === 'pending'" class="btn btn-danger btn-sm"
+          (click)="rejectLeave(leave.leaveId)">
+          Reject
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- No Leaves Available -->
+<div *ngIf="leaveRequests.length === 0" class="text-center">
+  <p>No leave requests available.</p>
+</div>

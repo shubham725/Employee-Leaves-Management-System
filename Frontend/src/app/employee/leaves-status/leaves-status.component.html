@@ -1,0 +1,38 @@
+<div class="container mt-4" style="width: 1000px;">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h3 class="" style="color: aqua;">{{ employeeName }} Leave Status</h3>
+      
+    </div>
+  
+    <div class="table-responsive">
+      <table class="table table-dark text-white">
+        <thead class="table-dark " style="color: rgb(118, 192, 0);">
+          <tr>
+            <th (click)="sortTable('leaveId')">Leave ID </th>
+            <th (click)="sortTable('reasonOfAbsence')">Reason</th>
+            <th (click)="sortTable('startDate')">Start Date</th>
+            <th (click)="sortTable('endDate')">End Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let leave of leaves">
+            <td>{{ leave.leaveId }}</td>
+            <td>{{ leave.reasonOfAbsence }}</td>
+            <td>{{ leave.startDate }}</td>
+            <td>{{ leave.endDate }}</td>
+            <td>
+              <span class="badge" [ngClass]="{
+                  'bg-success': leave.status === 'APPROVED',
+                  'bg-warning': leave.status === 'PENDING',
+                  'bg-danger': leave.status === 'REJECTED'
+                }">
+                {{ leave.status }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  

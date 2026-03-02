@@ -1,0 +1,27 @@
+.card {
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  
+  .card-header {
+    /* font-size: 1.25rem;
+    font-weight: bold;
+    background-color: #26951c; */
+  
+  }
+  
+  form .form-label i {
+    color: #383a3c;
+    margin-right: 5px;
+  }
+  
+  form .btn {
+    font-weight: bold;
+  }
+  
+  form .btn i {
+    margin-right: 5px;
+  }
+.container{
+    width: 1000px;
+}

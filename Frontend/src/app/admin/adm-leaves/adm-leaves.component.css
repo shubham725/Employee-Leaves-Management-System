@@ -1,0 +1,16 @@
+.container{
+    padding-left: 60px;
+}
+
+.card {
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  
+  .card-header {
+    font-size: 1.25rem;
+    font-weight: bold;
+    background-color: #26951c;
+  
+  }
+  

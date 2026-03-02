@@ -1,0 +1,130 @@
+<div class="container-fluid mt-4" style="width: 1000px; padding-left: 0px;position: fixed;">
+    <!-- Leave Summary Cards -->
+    <div class="row mb-4 justify-content-center">
+        <div class="col-md-3">
+            <a class="nav-link text-white" routerLink="/employee/empll-details">
+                <div class="card bg-secondary text-center text-white shadow-lg">
+                    <div class="card-body">
+                        <i class="fas fa-user-clock fa-3x mb-2"></i>
+                        <h5>Leaves Details</h5>
+                        <span>{{totalEmployee}}</span>
+                    </div>
+                    <button class="btn btn-primary w-100">View Employee Details</button>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a class="nav-link text-white" routerLink="/employee/emp-pendingleaves">
+                <div class="card bg-secondary text-center text-white shadow-lg">
+                    <div class="card-body">
+                        <i class="fas fa-hourglass-half fa-3x mb-2"></i>
+                        <h5>Pending Leaves</h5>
+                        <span>{{pendingLeaves}}</span>
+                    </div>
+                    <button class="btn btn-primary w-100">View Pending Leaves</button>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a class="nav-link text-white" routerLink="/employee/emp-aprved-leaves">
+                <div class="card bg-secondary text-center text-white shadow-lg">
+                    <div class="card-body">
+                        <i class="fas fa-check-circle fa-3x mb-2"></i>
+                        <h5>Approved Leaves</h5>
+                        <span>{{approvedLeaves}}</span>
+                    </div>
+                    <button class="btn btn-primary w-100">View Approved Leaves</button>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a class="nav-link text-white" routerLink="/employee/emp-rejected-leaves">
+                <div class="card bg-secondary text-center text-white shadow-lg">
+                    <div class="card-body">
+                        <i class="fas fa-times-circle fa-3x mb-2"></i>
+                        <h5>Rejected Leaves</h5>
+                        <span>{{rejectedLeaves}}</span>
+                    </div>
+                    <button class="btn btn-primary w-100">View Rejected Leaves</button>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Employee Leave Details Table -->
+    <div *ngIf="employee?.leaves?.length > 0" class="card mt-4 shadow-lg p-4 border-0">
+        <h3 class="text-center"><i class="fas fa-calendar-alt"></i> Leave Details</h3>
+        <div class="table-responsive">
+            <table class="table table-bordered text-dark">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Leave ID</th>
+                        <th>Reason</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let leave of employee.leaves">
+                        <td class="text-dark">{{ leave.leaveId }}</td>
+                        <td class="text-dark">{{ leave.reasonOfAbsence }}</td>
+                        <td class="text-dark">{{ leave.startDate }}</td>
+                        <td class="text-dark">{{ leave.endDate }}</td>
+                        <td>
+                            <span class="badge px-3 py-2 text-white fw-bold"
+                                [ngClass]="{
+                                    'bg-warning': leave.status === 'PENDING',
+                                    'bg-success': leave.status === 'APPROVED',
+                                    'bg-danger': leave.status === 'REJECTED'
+                                }">
+                                {{ leave.status }}
+                            </span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Holiday & Leave Calendar -->
+    <div class="container mt-4">
+        <div class="card shadow-lg border-0 bg-dark text-light">
+            <div class="card-header bg-secondary text-white text-center">
+                <h4><i class="fas fa-calendar-alt"></i> Holiday & Leave Calendar</h4>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-dark table-striped table-hover">
+                        <thead class="thead-light">
+                            <tr>
+                                <th><i class="fas fa-calendar-day"></i> Date</th>
+                                <th><i class="fas fa-flag"></i> Occasion</th>
+                                <th><i class="fas fa-user"></i> Type</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let event of holidayList">
+                                <td>{{ event.date }}</td>
+                                <td>{{ event.name }}</td>
+                                <td>
+                                    <span class="badge"
+                                        [ngClass]="{
+                                            'bg-success': event.type === 'Public Holiday',
+                                            'bg-warning': event.type === 'Vacation',
+                                            'bg-info': event.type === 'Personal Leave'
+                                        }">
+                                        {{ event.type }}
+                                    </span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

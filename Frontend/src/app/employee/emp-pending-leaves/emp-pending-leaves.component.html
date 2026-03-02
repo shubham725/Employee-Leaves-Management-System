@@ -1,0 +1,34 @@
+<div class="container-fluid p-4 bg-dark text-white d-flex justify-content-center" style="width: 1000px;">
+    <div style="max-width: 100%; overflow-x: auto;">
+        <table class="table table-dark table-bordered text-center align-middle" style="width: 950px;">
+            <thead>
+                <tr>
+                    <th style="width: 10%;">Leave ID</th>
+                    <th style="width: 10%;">Reason</th>
+                    <th style="width: 15%;">Start Date</th>
+                    <th style="width: 15%;">End Date</th>
+                    <th style="width: 10%;">Status</th>
+                </tr> 
+                <tbody>
+                    <ng-container *ngFor="let leave of leaves; let i = index">
+                        <tr>
+                            <td>{{ leave.leaveId }}</td>
+                            <td>{{ leave.reasonOfAbsence }}</td>
+                            <td>{{ leave.startDate }}</td>
+                            <td>{{ leave.endDate }}</td>
+                            <td>
+                                <span class="badge px-3 py-2 text-white fw-bold"
+                                    [ngClass]="{
+                                        'bg-warning': leave.status === 'PENDING',
+                                        'bg-secondary': leave.status === null
+                                    }">
+                                    {{ leave.status ? leave.status : 'Not Processed' }}
+                                </span>
+                            </td>
+                        </tr>
+                    </ng-container>
+                </tbody>
+                
+        </table>
+    </div>
+</div>

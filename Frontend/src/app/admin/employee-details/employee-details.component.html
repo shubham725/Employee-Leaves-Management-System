@@ -1,0 +1,42 @@
+<div class="container mt-4" style="width: 1000px;">
+    <div *ngIf="employee" class="card p-3 shadow bg-dark text-white">
+      <h4 class="text-light"><i class="fas fa-user"></i> Employee Details</h4>
+      <hr class="border-light" />
+      <p><strong>Name:</strong> {{ employee.employeeName }}</p>
+      <p><strong>Department:</strong> {{ employee.employeeDepartment }}</p>
+  
+      <h5 class="mt-3 text-warning"><i class="fas fa-calendar-alt"></i> Leave Details</h5>
+      <div class="table-responsive">
+        <table class="table table-dark table-hover table-bordered">
+          <thead class="thead-light">
+            <tr>
+              <th>Leave ID</th>
+              <th>Reason</th>
+              <th>Start Date</th>
+              <th>End Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let leave of employee.leaves">
+              <td>{{ leave.leaveId }}</td>
+              <td>{{ leave.reasonOfAbsence }}</td>
+              <td>{{ leave.startDate }}</td>
+              <td>{{ leave.endDate }}</td>
+              <td>
+                <span class="badge text-dark fw-bold" 
+                      [ngClass]="{
+                        'bg-warning': leave.status === 'PENDING',
+                        'bg-success': leave.status === 'APPROVED',
+                        'bg-danger': leave.status === 'REJECTED'
+                      }">
+                  {{ leave.status }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  

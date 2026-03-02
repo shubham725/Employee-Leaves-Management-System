@@ -1,0 +1,61 @@
+
+ 
+    <!-- Employee Card with Smaller Height -->
+<div *ngIf="employee" class="card shadow-lg mt-4 border-0 custom-employee-card bg-dark text-white" style="width: 1000px;">
+    <div class="text-center">
+        <h3 id="employeeName" class="mt-2">{{ employee.employeeName }}</h3>
+        <hr class="mb-2">
+    </div>
+    <div class="row px-3">
+        <div class="col-md-6">
+            <p><i class="fas fa-briefcase text-info"></i> <strong>Department:</strong> {{ employee.employeeDepartment }}</p>
+            <p><i class="fas fa-envelope text-warning"></i> <strong>Email:</strong> {{ employee.employeeEmailId }}</p>
+        </div>
+        <div class="col-md-6">
+            <p><i class="fas fa-venus-mars text-success"></i> <strong>Gender:</strong> {{ employee.gender }}</p>
+        </div>
+    </div>
+</div>
+
+    <!-- Leave Details Section -->
+    <div *ngIf="employee?.leaves?.length > 0" class="card mt-4 shadow-lg p-4 border-0 bg-dark text-light">
+        <h3 class="text-center "><i class="fas fa-calendar-alt"></i> Leave Details</h3>
+        <div class="table-responsive">
+            <table class="table table-bordered text-dark">
+                <thead class="table-dark ">
+                    <tr>
+                        <th>Leave ID</th>
+                        <th>Reason</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let leave of employee.leaves">
+                        <td class="text-dark">{{ leave.leaveId }}</td>
+                        <td class="text-dark">{{ leave.reasonOfAbsence }}</td>
+                        <td class="text-dark">{{ leave.startDate }}</td>
+                        <td class="text-dark">{{ leave.endDate }}</td>
+                        <td>
+                            <span class="badge px-3 py-2 text-white fw-bold"
+                                  [ngClass]="{
+                                    'bg-warning': leave.status === 'PENDING',
+                                    'bg-success': leave.status === 'APPROVED',
+                                    'bg-danger': leave.status === 'REJECTED'
+                                  }">
+                                {{ leave.status }}
+                            </span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- No Leave Records Found -->
+    <div *ngIf="employee?.leaves?.length === 0" class="alert alert-info mt-3 text-center">
+        <i class="fas fa-info-circle"></i> No leave records found.
+    </div>
+
+    

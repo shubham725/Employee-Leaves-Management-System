@@ -1,0 +1,50 @@
+<nav class="navbar navbar-expand-lg " style=" background: linear-gradient(90deg, #1F1F1F, #0a0222);">
+    <div class="container-fluid">
+      <!-- Logo -->
+      <a class="navbar-brand" href="#" style="display: flex; align-items: center;">
+        <img src="https://firstbitsolutions.com/wp-content/uploads/2024/08/cropped-Fbs-Logo-Png-01-1-150x150.png" alt="Logo" style="width: 60px; height: 60px;">
+        <p style="margin-left: 10px; margin-top: 10px; color: #fff;">...Learn IT Bit by Bit...</p>
+      </a>
+  
+      <!-- Notification, Messages, User Profile -->
+      <div class="d-flex align-items-center">
+        <!-- Notifications -->
+        <a class="nav-link position-relative me-3" href="#">
+          <i class="fas fa-bell fa-lg"></i>
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+            3
+          </span>
+        </a>
+  
+        <!-- Messages -->
+        <a class="nav-link position-relative me-3" href="#">
+          <i class="fas fa-envelope fa-lg"></i>
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+            5
+          </span>
+        </a>
+  
+        <!-- User Profile -->
+        <div class="dropdown">
+          <a
+            class="nav-link dropdown-toggle d-flex align-items-center"
+            href="#"
+            id="navbarDropdown"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            <i class="fas fa-user-circle fa-lg me-2"></i>
+            <span>{{employeeName}}</span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end bg-dark text-white" aria-labelledby="navbarDropdown">
+            <li><a class="dropdown-item text-white" routerLink="emp-profile">Profile</a></li>
+            <!-- <li><a class="dropdown-item text-white" href="#">Settings</a></li> -->
+            <li><hr class="dropdown-divider" style="border-color: white;"></li>
+            <li><a class="dropdown-item text-white" href="/">Logout</a></li>
+        </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+  

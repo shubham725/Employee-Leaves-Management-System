@@ -1,0 +1,86 @@
+
+      <!-- Add Leave Type -->
+      <div class="row flex-grow-1  container " id="add-leave">
+        <h2 class="text-center mb-4 text-white">Add Leave Type</h2>
+        <div class="card bg-dark text-white shadow">
+          <div class="card-body">
+            <form (ngSubmit)="addLeaveType()">
+              <div class="row">
+                <div class="col-md-12">
+                  <div class="form-group mb-3 ">
+                    <label for="leaveTypeName" class="form-label">Leave Type Name</label>
+                    <input
+                      type="text"
+                      id="leaveTypeName"
+                      class="form-control bg-secondary text-white border-0"
+                      [(ngModel)]="newLeaveType.name"
+                      name="leaveTypeName"
+                      placeholder="Enter leave type (e.g., Sick Leave)"
+                      required
+                    />
+                  </div>
+                </div>
+                <div class="col-md-12">
+                  <div class="form-group mb-3">
+                    <label for="leaveDescription" class="form-label">Description</label>
+                    <input
+                      type="text"
+                      id="leaveDescription"
+                      class="form-control bg-secondary text-white border-0"
+                      [(ngModel)]="newLeaveType.description"
+                      name="leaveDescription"
+                      placeholder="Enter description"
+                      required
+                    />
+                  </div>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary w-100">
+                <i class="fas fa-plus"></i> Add Leave Type
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+  
+      <!-- Manage Leave Types -->
+       
+      <div class="flex-grow-1 row container" id="manage-leave">
+        <h2 class="text-center mb-4 text-white">Manage Leave Types</h2>
+        <div class="card bg-dark text-white shadow">
+          <div class="card-body">
+            <table class="table table-hover table-dark">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Leave Type</th>
+                  <th>Description</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let type of leaveTypes; let i = index">
+                  <td>{{ i + 1 }}</td>
+                  <td>{{ type.name }}</td>
+                  <td>{{ type.description }}</td>
+                  <td>
+                    <button
+                      class="btn btn-sm btn-warning me-2"
+                      (click)="editLeaveType(i)"
+                    >
+                      <i class="fas fa-edit"></i> Edit
+                    </button>
+                    <button
+                      class="btn btn-sm btn-danger"
+                      (click)="deleteLeaveType(i)"
+                    >
+                      <i class="fas fa-trash"></i> Delete
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    
